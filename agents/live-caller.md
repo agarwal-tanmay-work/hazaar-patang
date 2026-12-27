@@ -13,15 +13,18 @@ so this file holds exactly what to paste. It takes about five minutes.
    | `resolution` | Gym, three mornings a week |
    | `language` | English |
 
-3. **Instructions**: leave the greeting empty (the app sends the first line itself) and paste the prompt below.
+   New agents may also come with a `user_name` variable and a made-up default. The app blanks it, so the caller never uses that name.
+3. **Instructions**: any short greeting will do, such as `Hello?` (the app sends the first line itself) and paste the prompt below.
    Type `@` where a variable goes, so the dashboard links it.
 4. **Settings**
    - Starting language: English. Allow all 11 languages. Turn **Switch language during call** on.
    - Voice: Bulbul V4, any conversational voice you like.
    - Let the caller be interrupted, and keep the interruption setting sensitive.
    - Max call length: **2 minutes**. This is what limits the cost of a call to ₹7.
+   - They hang up after about ten seconds of silence. **Nudge quiet callers** makes them speak up first.
 5. Test it in **test agent**, then save a **version**. The app always uses the latest saved version.
-6. Copy the org, workspace and app ids into `.env` as `VOICE_AGENT_ORG`, `VOICE_AGENT_WORKSPACE` and `VOICE_AGENT_APP`, and restart the server.
+6. In the Voice Agents section, open **Settings**, **API Key** and create a key. It is not the main Sarvam key, which is refused here. Put it in `.env` as `VOICE_AGENT_KEY`.
+7. Copy the three ids into `.env` as well, and restart the server. `VOICE_AGENT_ORG` is under Settings, General. `VOICE_AGENT_WORKSPACE` is under Settings, Workspaces, Edit. `VOICE_AGENT_APP` is in the address of the agent's page.
 
 ## Prompt
 

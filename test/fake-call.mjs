@@ -80,8 +80,9 @@ export function answerCalls(server, log) {
       }
     };
 
-    const bot = (content) => {
-      send('server.event.transcription', { role: 'bot', content });
+    const bot = (content, first) => {
+      // The real service sends no text for the opening line
+      if (!first) send('server.event.transcription', { role: 'bot', content });
       send('server.media.audio_chunk', { audio_base64: tone(0.7, 210), status: 'pending' });
       send('server.media.audio_chunk', { audio_base64: '', status: 'completed' });
     };
@@ -95,7 +96,7 @@ export function answerCalls(server, log) {
         if (m.type === 'client.action.interaction_start') {
           log.start = m;
           send('server.action.interaction_connected', { reference_id: 'ref1', interaction_id: 'int1' });
-          bot(m.initial_bot_message || 'Hello?');
+          bot(m.initial_bot_message || 'Hello?', true);
         } else if (m.type === 'client.media.audio_chunk') {
           log.chunks = (log.chunks || 0) + 1;
           if (++heard < 12) return;

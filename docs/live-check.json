@@ -83,10 +83,10 @@
   {
    "product": "Voice Agents",
    "what": "Opens a one-time line for a live call",
-   "state": "not set up yet",
-   "seconds": 0.1,
-   "seen": "not set up yet: see docs/SETUP.md",
-   "when": "27 December at 7:13 pm"
+   "state": "works",
+   "seconds": 0.4,
+   "seen": "line ready at apps.sarvam.ai",
+   "when": "27 December at 10:23 pm"
   }
  ],
  "spoken": [

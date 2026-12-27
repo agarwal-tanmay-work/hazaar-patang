@@ -6,6 +6,7 @@ Object.assign(process.env, {
   SARVAM_API_KEY: 'test-key',
   DAILY_CREDITS: '5000',
   COWORK_AGENT_ID: 'agent1',
+  VOICE_AGENT_KEY: 'voice-key',
   VOICE_AGENT_ORG: 'o1',
   VOICE_AGENT_WORKSPACE: 'w1',
   VOICE_AGENT_APP: 'a1',

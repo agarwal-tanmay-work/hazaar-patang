@@ -37,65 +37,96 @@ export async function liveCall({
   onHangUp,
 }) {
   const { ConversationAgent, BrowserAudioInterface, InteractionType } = await import(SDK);
+  // Ask for the microphone first. The SDK asks only once the line is open, and they hang up on ten seconds of silence.
+  const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+  mic.getTracks().forEach((track) => track.stop());
+
   const turns = [];
   let heardAt = 0; // when their voice last made a sound
-  let hungUp;
-  const theyHungUp = new Promise((done) => {
-    hungUp = done;
-  });
+  const add = (who, said) => {
+    const text = String(said || '').trim();
+    if (!text || (turns.length === 1 && who === 'caller' && text === turns[0].text)) return;
+    turns.push({ who, text });
+    onLine?.({ who, text });
+  };
 
-  const agent = new ConversationAgent({
-    apiKey: '',
-    baseUrl: '/api/live/',
-    config: {
-      org_id: '-',
-      // the server fills in the real ones
-      workspace_id: '-',
-      app_id: '-',
-      user_identifier: crypto.randomUUID(),
-      user_identifier_type: 'custom',
-      interaction_type: InteractionType.CALL,
-      input_sample_rate: RATE,
-      output_sample_rate: RATE,
-      initial_language_name: NAMES[lang],
-      initial_bot_message: day.open,
-      agent_variables: {
-        caller: day.caller,
-        moment: `${day.title}. ${day.scene}`,
-        resolution,
-        language: NAMES[lang],
+  function dial() {
+    let ready, over;
+    const connected = new Promise((done) => {
+      ready = done;
+    });
+    const ended = new Promise((done) => {
+      over = done;
+    });
+    const agent = new ConversationAgent({
+      apiKey: '',
+      baseUrl: '/api/live/',
+      config: {
+        org_id: '-',
+        // the server fills in the real ones
+        workspace_id: '-',
+        app_id: '-',
+        user_identifier: crypto.randomUUID(),
+        user_identifier_type: 'custom',
+        interaction_type: InteractionType.CALL,
+        input_sample_rate: RATE,
+        output_sample_rate: RATE,
+        initial_language_name: NAMES[lang],
+        initial_bot_message: day.open,
+        agent_variables: {
+          user_name: '', // new agents come with a made-up name here, and the caller would use it
+          caller: day.caller,
+          moment: `${day.title}. ${day.scene}`,
+          resolution,
+          language: NAMES[lang],
+        },
       },
-    },
-    audioInterface: new BrowserAudioInterface(RATE, {
-      outputLevelCallback({ rms }) {
-        if (rms > 0.01) heardAt = performance.now();
-        onLevel?.(Math.min(1, rms * 5));
+      audioInterface: new BrowserAudioInterface(RATE, {
+        outputLevelCallback({ rms }) {
+          if (rms > 0.01) heardAt = performance.now();
+          onLevel?.(Math.min(1, rms * 5));
+        },
+      }),
+      // waitForConnect() says yes while the line is still opening. This state comes from Sarvam itself.
+      stateCallback(state) {
+        if (state === 'connected') ready(true);
       },
-    }),
-    async transcriptCallback({ role, content }) {
-      const turn = { who: role === 'user' ? 'you' : 'caller', text: String(content || '').trim() };
-      if (!turn.text) return;
-      turns.push(turn);
-      onLine?.(turn);
-    },
-    async endCallback() {
-      hungUp();
-    },
-  });
+      async transcriptCallback({ role, content }) {
+        add(role === 'user' ? 'you' : 'caller', content);
+      },
+      async endCallback() {
+        over(false);
+      },
+    });
+    return { agent, connected, ended };
+  }
 
-  let timer;
-  onHangUp?.(() => agent.stop());
+  let line, timer, hungUp = false;
+  onHangUp?.(() => {
+    hungUp = true;
+    return line?.agent.stop();
+  });
   try {
-    await agent.start();
-    if (!await agent.waitForConnect(12)) throw new Error('The line did not open');
+    // A line that has not opened in eight seconds is stuck. A second try usually opens at once.
+    let open = false;
+    for (let tries = 0; tries < 2 && !open && !hungUp; tries++) {
+      line = dial();
+      await line.agent.start();
+      const tooLong = new Promise((done) => setTimeout(done, 8000, false));
+      open = await Promise.race([line.connected, line.ended, tooLong]);
+      if (!open) await line.agent.stop();
+    }
+    if (hungUp) return turns;
+    if (!open) throw new Error('The line did not open');
     onOpen?.();
-    timer = setTimeout(() => agent.stop(), seconds * 1000);
-    await Promise.race([agent.waitForDisconnect(), theyHungUp]);
+    add('caller', day.open); // Sarvam speaks the first line but sends no text for it
+    timer = setTimeout(() => line.agent.stop(), seconds * 1000);
+    await Promise.race([line.agent.waitForDisconnect(), line.ended]);
     await lastWords(() => heardAt);
   } finally {
     clearTimeout(timer);
     onLevel?.(0);
-    await agent.stop().catch(() => {});
+    await line?.agent.stop().catch(() => {});
   }
   return turns;
 }

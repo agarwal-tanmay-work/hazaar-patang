@@ -396,6 +396,7 @@ test('a live call gets a one-time link and never the key', async () => {
   const link = `${base}/api/live/orgs/-/workspaces/-/apps/-/url?interaction_type=call`;
   assert.equal((await fetch(link)).status, 503);
   Object.assign(process.env, {
+    VOICE_AGENT_KEY: 'voice-key',
     VOICE_AGENT_ORG: 'o1',
     VOICE_AGENT_WORKSPACE: 'w1',
     VOICE_AGENT_APP: 'a1',
@@ -403,9 +404,10 @@ test('a live call gets a one-time link and never the key', async () => {
   const r = await (await fetch(link)).json();
   assert.match(r.url, /^ws:/);
   assert.equal(r.reference_id, 'ref1');
-  assert.ok(!JSON.stringify(r).includes('test-key'));
+  assert.ok(!/test-key|voice-key/.test(JSON.stringify(r)));
   assert.equal((await fetch(link, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
   for (const k of [
+    'VOICE_AGENT_KEY',
     'VOICE_AGENT_ORG',
     'VOICE_AGENT_WORKSPACE',
     'VOICE_AGENT_APP',

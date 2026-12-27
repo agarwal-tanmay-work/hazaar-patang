@@ -1,7 +1,7 @@
 # Live check
 
-Run with a real Sarvam key, through the app's own endpoints, by `npm run prove`. Last run on 27 December 2026 at 7:13 pm IST.
-Nothing here is edited by hand. 10 of 11 worked.
+Run with a real Sarvam key, through the app's own endpoints, by `npm run prove`. Last run on 27 December 2026 at 10:23 pm IST.
+Nothing here is edited by hand. 11 of 11 worked.
 
 | Product | What it did | Result | Took | Checked | What came back |
 | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Nothing here is edited by hand. 10 of 11 worked.
 | Document AI | Reads a made-up gym card and finds the month it went quiet | works | 6.6 s | 27 December at 7:13 pm | attendance, 15 visits found, quiet after month 3 |
 | Content Studio (cloning) | Speaks a note in the voice of a clip. Here the clip is itself a Bulbul voice | works | 1.7 s | 27 December at 7:13 pm | 56 KB of audio |
 | Cowork | An agent searches the web for the next two weeks in Pune | works | 25.4 s | 27 December at 7:13 pm | Vijay Stambh day at Perne Phata (Traffic restrictions are in force around Perne Phata for the Koregaon Bhima Vijay Stambh anniversary, with Pune-Nagar Road closed to general traffic between Kharadi Bypass and Perne village until midnight on 1 January.) https:/ |
-| Voice Agents | Opens a one-time line for a live call | not set up yet | 0.1 s | 27 December at 7:13 pm | not set up yet: see docs/SETUP.md |
+| Voice Agents | Opens a one-time line for a live call | works | 0.4 s | 27 December at 10:23 pm | line ready at apps.sarvam.ai |
 
 ## Eleven languages, out loud and back
 

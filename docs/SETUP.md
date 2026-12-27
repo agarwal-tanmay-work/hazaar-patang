@@ -87,9 +87,10 @@ Running it twice does nothing. Add `-- --new` if you have edited the agent and w
 
 Voice Agents are made in the dashboard. [agents/live-caller.md](../agents/live-caller.md) has the prompt, the variables and the settings to paste. It takes about five minutes.
 
-Then copy three ids from the dashboard into `.env`:
+Then copy three ids and the Voice Agents key from the dashboard into `.env`. That key is separate from the main one:
 
 ```text
+VOICE_AGENT_KEY=
 VOICE_AGENT_ORG=
 VOICE_AGENT_WORKSPACE=
 VOICE_AGENT_APP=
@@ -120,7 +121,7 @@ Then put the full address of the picture in `public/index.html`, so that WhatsAp
 | `SARVAM_API_KEY` | Switches on everything that needs Sarvam | The app runs as a sample |
 | `DAILY_CREDITS` | How many credits (₹1 each) the app may spend in a day, Indian time | 40 |
 | `COWORK_AGENT_ID` | The wind agent | "Check the wind" is hidden |
-| `VOICE_AGENT_ORG`, `VOICE_AGENT_WORKSPACE`, `VOICE_AGENT_APP` | The live caller | The live rematch is hidden |
+| `VOICE_AGENT_KEY`, `VOICE_AGENT_ORG`, `VOICE_AGENT_WORKSPACE`, `VOICE_AGENT_APP` | The live caller | The live rematch is hidden |
 | `PORT` | The local port | 4527 |
 
 ## When something goes wrong

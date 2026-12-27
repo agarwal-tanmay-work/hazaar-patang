@@ -7,7 +7,7 @@ const COST = 7; // two minutes at ₹3.50 a minute, the most a live call can run
 
 export function callIds() {
   const { VOICE_AGENT_ORG: org, VOICE_AGENT_WORKSPACE: workspace, VOICE_AGENT_APP: app } = process.env;
-  return org && workspace && app ? { org, workspace, app } : null;
+  return process.env.VOICE_AGENT_KEY && org && workspace && app ? { org, workspace, app } : null;
 }
 
 export default api(

@@ -100,7 +100,7 @@ export async function startFake() {
       : /^\/v[12]\/(agents|conversations|responses)/.test(path)
       ? req.headers['x-panja-origin'] === 'managed_agents' && req.headers.authorization?.slice(7)
       : req.headers['api-subscription-key'];
-    if (key !== 'test-key') {
+    if (key !== (path.startsWith('/orgs/') ? 'voice-key' : 'test-key')) {
       return send(403, { error: { message: 'Invalid key', code: 'invalid_api_key_error' } });
     }
     const f = script.fail.shift();

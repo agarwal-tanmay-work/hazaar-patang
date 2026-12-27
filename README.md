@@ -24,7 +24,7 @@ Then the day that cut the most of them phones you. It is your cousin Rohit, the 
 | --- | --- |
 | Made for | Sarvam Year-End Hackathon, 25 to 30 December 2026 |
 | Track | Hit the Gym |
-| Sarvam products | All 11 on the hackathon page, each with a job of its own ([the list](#every-sarvam-product-and-its-job)). Ten run on the live site. The eleventh, Voice Agents, is built and waits for one agent that can only be made by hand in Sarvam's dashboard |
+| Sarvam products | All 11 on the hackathon page, each with a job of its own ([the list](#every-sarvam-product-and-its-job)). All 11 run on the live site |
 | Languages | 11 languages, for the calls and for every page |
 | To run it | Node 22 or newer. Nothing to install, and no key needed for the sample |
 
@@ -82,7 +82,7 @@ Open <http://localhost:4527> and press **Fly Riya's kites**. You do not need an 
 ## Where it stands today
 
 <!-- proof:start -->
-**10 of 11 worked with a real Sarvam key. Last run: 27 December 2026 at 7:13 pm IST.**
+**11 of 11 worked with a real Sarvam key. Last run: 27 December 2026 at 10:23 pm IST.**
 
 | Product | What it did | Result | Took |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Open <http://localhost:4527> and press **Fly Riya's kites**. You do not need an 
 | Document AI | Reads a made-up gym card and finds the month it went quiet | works | 6.6 s |
 | Content Studio (cloning) | Speaks a note in the voice of a clip. Here the clip is itself a Bulbul voice | works | 1.7 s |
 | Cowork | An agent searches the web for the next two weeks in Pune | works | 25.4 s |
-| Voice Agents | Opens a one-time line for a live call | not set up yet | 0.1 s |
+| Voice Agents | Opens a one-time line for a live call | works | 0.4 s |
 
 Bulbul also spoke one line in each of 11 languages, and Saaras wrote down what it heard in 11 of them. In the middle language, 0% of words came back wrong, counting every spelling variant as wrong.
 
@@ -111,7 +111,7 @@ The first real run was worth more than fifty tests. It found that a key term wit
 | The sample, in all eleven languages | Works with no key. Every line the callers say was recorded once with Bulbul: 979 lines, in 57 different voices |
 | Your own story, typed in English or Hindi | Works with no key, using simple word rules. The page says when it is doing this |
 | Your own story spoken aloud, live voices, judged answers, photo reading, translation, a note in your own voice, the wind | Works, checked with a real key |
-| The live rematch (Voice Agents) | Built, and tested in a browser against a stand-in that speaks the same protocol. It needs one agent, which can only be made by hand in Sarvam's dashboard |
+| The live rematch (Voice Agents) | Works, checked with real calls in a browser, using a recorded voice as the microphone |
 
 ## Why it exists
 
