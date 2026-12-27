@@ -297,11 +297,9 @@ test('busy is retried, no credits and a bad key are explained', async () => {
 test('without a key the app says so instead of breaking', async () => {
   const k = process.env.SARVAM_API_KEY;
   delete process.env.SARVAM_API_KEY;
-  assert.deepEqual(await (await fetch(`${base}/api/health`)).json(), {
-    live: false,
-    wind: false,
-    call: false,
-  });
+  const health = await (await fetch(`${base}/api/health`)).json();
+  assert.deepEqual([health.live, health.wind, health.call], [false, false, false]);
+  assert.equal(health.today.limit, 500);
   assert.equal((await post('year', {})).body.error.code, 'no_key');
   process.env.SARVAM_API_KEY = k;
   assert.equal((await (await fetch(`${base}/api/health`)).json()).live, true);

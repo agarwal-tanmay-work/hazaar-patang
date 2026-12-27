@@ -444,7 +444,7 @@ What Sarvam itself does with a request is covered by Sarvam's terms.
 **What protects the server**
 
 - The Sarvam key stays on the server. For a live call the browser gets a link that works once.
-- A daily budget (`DAILY_CREDITS`, ₹40 by default) is charged *before* each call, so a rush of visitors cannot run up a bill. On Vercel all copies of the server share one total, so a restart does not reset it. When it is spent, the sample keeps working.
+- A daily budget (`DAILY_CREDITS`, ₹40 by default) is charged *before* each call, so a rush of visitors cannot run up a bill. On Vercel all copies of the server share one total, so a restart does not reset it, and `/api/health` shows it. When it is spent, the sample keeps working.
 - Each visitor may make 90 requests in ten minutes.
 - A strict content security policy lists the only places the page may load from or talk to. The local server sends the same headers as the live one, so a page that works here works there.
 - Friend links are treated as hostile: checked, trimmed, and shown only as text.
