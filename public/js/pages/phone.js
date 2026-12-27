@@ -355,6 +355,12 @@ async function goLive() {
     return;
   }
   if (!current(run)) return;
+  if (!turns.some((x) => x.who === 'you')) {
+    $('liveBox').hidden = true;
+    $('talk').hidden = false;
+    $('after').querySelector('p').textContent = t('liveQuiet');
+    return;
+  }
   $('liveState').textContent = t('thinking', { who: short(c.day.caller).replace(/^y/, 'Y') });
   const v = await post('verdict', { resolution: S.resolution, day: c.day, turns }).catch(() => null);
   if (!current(run)) return;

@@ -99,11 +99,23 @@ export function box(...els) {
   };
 }
 
+let opening = true, opened; // the page has only just loaded, and its letters may still be arriving
+
 /** Once the page has been laid out, the kites move aside for these words. Only if the person is still on that page. */
 export function makeRoom(eve, ...els) {
   const page = S.stage;
   requestAnimationFrame(() => {
-    if (S.stage === page) sky.hover(box(...els), eve);
+    if (S.stage !== page) return;
+    const words = box(...els);
+    if (page !== 'arrive') return sky.hover(words, eve);
+    // The opening words must be readable from the first moment, so the kites start out of their way. On a phone the
+    // words fill the width, and the whole band they stand in is kept clear.
+    const band = narrow() ? { x: -80, y: -80, w: sky.size.w + 160, h: words.y + words.h + 84, hard: true } : words;
+    sky.hover(band, eve, opening);
+    clearTimeout(opened);
+    opened = setTimeout(() => {
+      opening = false;
+    }, 4000);
   });
 }
 

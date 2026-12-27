@@ -414,6 +414,35 @@ test('a live call gets a one-time link and never the key', async () => {
   ]) delete process.env[k];
 });
 
+test('live calls leave some of the day for everyone else', async () => {
+  const { canSpend } = await import('../lib/purse.js');
+  const { canCall } = await import('../routes/live.js');
+  const ids = {
+    VOICE_AGENT_KEY: 'voice-key',
+    VOICE_AGENT_ORG: 'o1',
+    VOICE_AGENT_WORKSPACE: 'w1',
+    VOICE_AGENT_APP: 'a1',
+  };
+  const link = `${base}/api/live/orgs/-/workspaces/-/apps/-/url?interaction_type=call`;
+  const before = process.env.DAILY_CREDITS;
+  const { today } = await (await fetch(`${base}/api/health`)).json();
+  Object.assign(process.env, ids);
+  // Room for a live call and nothing more: the call is refused and its button hidden, but an ordinary line still plays.
+  process.env.DAILY_CREDITS = String((today.spent + 7.5) * 1.05);
+  assert.equal(canSpend(7), true);
+  assert.equal(canCall(), false);
+  assert.equal((await (await fetch(link)).json()).error.code, 'resting');
+  assert.equal((await (await fetch(`${base}/api/health`)).json()).call, false);
+  assert.equal(
+    (await post('say', { text: 'Still here for everyone.', lang: 'en-IN', day: 'heat' })).status,
+    200,
+  );
+  process.env.DAILY_CREDITS = before || '500';
+  assert.equal(canCall(), true);
+  for (const k of Object.keys(ids)) delete process.env[k];
+  clean();
+});
+
 test('a whole live call is judged once at the end', async () => {
   const turns = [{ who: 'caller', text: 'Stay.' }, { who: 'you', text: 'No. Seven sharp.' }];
   const r = await post('verdict', { resolution: 'Gym', day: DAY, turns });

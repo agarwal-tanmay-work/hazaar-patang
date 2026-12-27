@@ -36,7 +36,7 @@ Then the day that cut the most of them phones you. It is your cousin Rohit, the 
 | Is Sarvam at the heart of it? | The story, the twelve days, the odds, every voice, every judgement and every reply come from Sarvam. Without it there are only kites | [Every product, and its job](#every-sarvam-product-and-its-job) |
 | Is it useful? | It works on the moment that decides a resolution: the day you miss, and whether you come back | [Why it exists](#why-it-exists) |
 | Is it a new idea? | The temptation speaks first, on the phone, while the day is still months away, and you can count what your answer is worth | [What happens, step by step](#what-happens-step-by-step) |
-| Is it finished? | Eleven languages with their own jokes, keyboard and screen reader support, a page for the friend who helps, 61 tests, and its limits written down | [Limits](#limits), [how it is tested](#how-it-is-tested) |
+| Is it finished? | Eleven languages with their own jokes, keyboard and screen reader support, a page for the friend who helps, 62 tests, and its limits written down | [Limits](#limits), [how it is tested](#how-it-is-tested) |
 
 ## Contents
 
@@ -407,7 +407,7 @@ public/
   js/sound.js           wind, tanpura, dhol and telephone, made in the browser from nothing
   js/pages/             one file for each page
 scripts/                calibrate, prove, judge, record, languages, setup-cowork
-test/                   61 tests, and the two stand-ins they run against
+test/                   62 tests, and the two stand-ins they run against
 docs/                   setup, sources, decisions, and the reports the scripts write
 ```
 
@@ -444,7 +444,7 @@ What Sarvam itself does with a request is covered by Sarvam's terms.
 **What protects the server**
 
 - The Sarvam key stays on the server. For a live call the browser gets a link that works once.
-- A daily budget (`DAILY_CREDITS`, ₹40 by default) is charged *before* each call, so a rush of visitors cannot run up a bill. On Vercel all copies of the server share one total, so a restart does not reset it, and `/api/health` shows it. When it is spent, the sample keeps working.
+- A daily budget (`DAILY_CREDITS`, ₹40 by default) is charged *before* each call, so a rush of visitors cannot run up a bill. On Vercel all copies of the server share one total, so a restart does not reset it, and `/api/health` shows it. When it is spent, the sample keeps working. Live calls cost the most, so they stop while a third of the day is still left for ordinary visitors.
 - Each visitor may make 90 requests in ten minutes.
 - A strict content security policy lists the only places the page may load from or talk to. The local server sends the same headers as the live one, so a page that works here works there.
 - Friend links are treated as hostile: checked, trimmed, and shown only as text.
@@ -481,7 +481,7 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 | Command | What it does | Cost |
 | --- | --- | --- |
 | `npm start` | Runs the app | |
-| `npm test` | Runs the 61 tests, with no key and no network | free |
+| `npm test` | Runs the 62 tests, with no key and no network | free |
 | `npm run prove` | Puts every Sarvam product through the app's own endpoints and writes down what happened. Add a name, as in `-- "Voice Agents"`, to check only that one | about ₹8 for all |
 | `npm run record` | Records the sample's callers with Bulbul, once, in English and Hindi. Add `-- all` for every language | about ₹20, or ₹107 for all eleven |
 | `npm run judge` | Scores Prism on 76 answers that were labelled in advance | about ₹1 |
@@ -499,7 +499,7 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 npm test
 ```
 
-61 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
+62 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
 
 | File | What it makes sure of |
 | --- | --- |

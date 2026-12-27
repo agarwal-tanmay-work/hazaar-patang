@@ -516,7 +516,8 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
     }
   }
 
-  function hover(clear = null, eve = false) {
+  /** atOnce: the kites are already there, instead of flying to their places. */
+  function hover(clear = null, eve = false, atOnce = false) {
     mode = 'hover';
     moon = true;
     duel = null;
@@ -536,6 +537,7 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
         saveAt: Infinity,
         k: 11 + luck(77, k.i, 3) * 13,
       });
+      if (atOnce) Object.assign(k, { x: k.tx, y: k.ty, vx: 0, vy: 0, wait: 0 });
     }
   }
 

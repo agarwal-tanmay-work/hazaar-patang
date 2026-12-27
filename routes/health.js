@@ -2,11 +2,14 @@
 import { api } from '../lib/http.js';
 import { spentToday } from '../lib/purse.js';
 import { hasKey } from '../lib/sarvam.js';
-import { callIds } from './live.js';
+import { canCall } from './live.js';
 
-export default api(async () => ({
+export default api(async () => {
+  const today = await spentToday(); // first, because it brings in what the other copies have spent
+  return {
     live: hasKey(),
     wind: hasKey() && Boolean(process.env.COWORK_AGENT_ID),
-    call: hasKey() && Boolean(callIds()),
-    today: await spentToday(),
-  }), { needsKey: false });
+    call: hasKey() && canCall(),
+    today,
+  };
+}, { needsKey: false });

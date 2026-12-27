@@ -169,6 +169,7 @@
     "liveWait": "Opening a live line",
     "liveOn": "You are on the line. Just talk. They can interrupt you, and you can interrupt them.",
     "hangUp": "Hang up",
+    "liveQuiet": "The call ended before they heard you. Check your microphone, then try once more.",
     "liveFail": "The live line did not work this time. The usual call still does.",
     "typeOff": "Without a Sarvam key, your own story can only be read in English or Hindi. Riya’s kites fly in every language."
   },
