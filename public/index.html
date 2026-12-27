@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hazaar Patang: a thousand versions of your 2027</title>
+  <meta name="description" content="Tell it your New Year's resolution. It flies a thousand kites, each a different version of your 2027. Then it phones you from the day yours fell, so you can win that moment tonight.">
+  <meta name="theme-color" content="#142148">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hazaar Patang: a thousand versions of your 2027">
+  <meta property="og:description" content="Every kite is you, in a different 2027. Most get cut before December. Find out which day does it.">
+  <meta property="og:url" content="https://hazaar-patang.vercel.app/">
+  <meta property="og:image" content="https://hazaar-patang.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/js/sky.js">
+  <link rel="modulepreload" href="/js/sim.js">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-stage="loading">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <button class="brand" id="home" type="button" data-t="brand">Hazaar Patang</button>
+  <div class="tools">
+    <button class="quiet how" id="howBtn" type="button">
+      <span data-t="how">How is this worked out?</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 16.6v.1"/></svg>
+    </button>
+    <label class="lang"><span class="sr" data-t="language">Language</span><select id="lang"></select></label>
+    <button class="quiet icon" id="mute" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+        <path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+        <path class="off" d="m16 9.5 5 5m0-5-5 5"/>
+      </svg>
+      <span class="sr"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- The first screen -->
+  <section id="arrive" class="on-sky">
+    <div class="words">
+      <h1><span lang="hi">हज़ार पतंग</span><small lang="en">Hazaar Patang</small></h1>
+      <p class="lead" data-t="lead">Every kite up here is you, in a different 2027.</p>
+      <p class="sub" data-t="sub">Most get cut before December. Find out which day does it, before that day comes.</p>
+      <p class="sub greeting" id="greeting" hidden></p>
+    </div>
+    <div class="go">
+      <button class="btn main" id="mine" type="button" data-t="speakMine"></button>
+      <button class="btn sky-btn" id="sample" type="button" data-t="sample"></button>
+    </div>
+  </section>
+
+  <!-- Your story -->
+  <section id="ask" class="paper" hidden aria-labelledby="askTitle">
+    <h2 id="askTitle" data-t="ask"></h2>
+    <textarea id="story" rows="5" maxlength="1500" aria-labelledby="askTitle" data-hint="askHint"></textarea>
+    <div class="row">
+      <button class="hold" id="holdStory" type="button">
+        <span class="fill"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <b data-t="speakShort"></b>
+      </button>
+      <button class="btn main" id="flyMine" type="button" data-t="fly"></button>
+    </div>
+    <label class="evidence" id="evidenceBox" hidden>
+      <input class="sr" type="file" id="evidence" accept="image/jpeg,image/png,application/pdf">
+      <span id="evidenceText" data-t="evidence"></span>
+    </label>
+    <p class="note" id="askNote" role="status"></p>
+    <button class="link" id="askBack" type="button" data-t="back"></button>
+  </section>
+
+  <!-- The year -->
+  <section id="flight" hidden aria-label="2027">
+    <p class="strip opening" id="opening" hidden></p>
+    <p class="strip tag" id="tag" hidden></p>
+    <p class="strip alive" id="alive"></p>
+    <button class="btn sky-btn skip" id="skip" type="button" data-t="skip"></button>
+    <ol class="months" id="months" aria-hidden="true"></ol>
+  </section>
+
+  <section id="result" class="on-sky" hidden>
+    <div class="words">
+      <h2 id="resultLine"></h2>
+      <p id="resultSub"></p>
+      <div class="go">
+        <button class="btn main" id="toReasons" type="button"></button>
+        <button class="btn sky-btn" id="toFinal" type="button" data-t="done" hidden></button>
+      </div>
+      <p class="hint" data-t="tapKite"></p>
+    </div>
+  </section>
+
+  <section id="reasons" class="on-sky" hidden>
+    <h2 data-t="whyTitle"></h2>
+    <p id="whyLine"><span data-t="whyLine"></span> <b data-t="pick"></b></p>
+    <ul id="causes"></ul>
+    <button class="link light" id="reasonsDone" type="button" data-t="done" hidden></button>
+  </section>
+
+  <!-- The phone -->
+  <section id="call" class="paper" hidden aria-labelledby="callWho">
+    <h2 id="callWho"></h2>
+    <p class="from" id="callFrom"></p>
+    <p class="scene" id="callScene"></p>
+    <div class="ring" id="ringing">
+      <button class="btn yes" id="answer" type="button" data-t="answer"></button>
+      <button class="link" id="decline" type="button" data-t="decline"></button>
+    </div>
+    <div id="talk" hidden>
+      <blockquote id="line" aria-live="polite"></blockquote>
+      <p class="said" id="said" hidden></p>
+      <p class="measure" id="measure" hidden></p>
+      <div id="turn" hidden>
+        <p class="hint ink" id="turnHint"></p>
+        <button class="hold wide" id="holdReply" type="button">
+          <span class="fill"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+          <b data-t="speakShort"></b>
+        </button>
+        <div class="quick" id="quick" role="group"></div>
+        <form class="typed" id="typed">
+          <label class="sr" for="reply" data-t="typeReply"></label>
+          <input id="reply" autocomplete="off" maxlength="240" enterkeyhint="send" data-hint="typeReply">
+          <button class="btn small" data-t="send"></button>
+        </form>
+      </div>
+      <div class="after" id="after" hidden></div>
+    </div>
+    <div id="liveBox" hidden>
+      <p class="hint ink" id="liveState" role="status"></p>
+      <ol id="liveTalk" aria-live="polite"></ol>
+      <button class="btn small" id="hangUp" type="button" data-t="hangUp"></button>
+    </div>
+  </section>
+
+  <!-- The plan for one day -->
+  <section id="plan" class="paper" hidden aria-labelledby="planTitle">
+    <h2 id="planTitle" data-t="planTitle"></h2>
+    <p class="from" id="planDay"></p>
+    <label class="tie"><span id="planHoldLabel"></span><textarea id="planHold" rows="2" maxlength="160"></textarea></label>
+    <label class="tie"><span data-t="planBack"></span><textarea id="planBack" rows="2" maxlength="160"></textarea></label>
+    <div class="row">
+      <button class="btn main" id="refly" type="button" data-t="planKeep"></button>
+      <button class="link" id="ownVoice" type="button" data-t="ownVoice" hidden></button>
+    </div>
+    <div class="voicebox" id="voiceBox" hidden>
+      <p data-t="ownVoiceAsk"></p>
+      <p class="read" data-t="ownVoiceYes"></p>
+      <button class="hold" id="holdVoice" type="button">
+        <span class="fill"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <b data-t="speakShort"></b>
+      </button>
+      <p class="note" id="voiceNote" role="status"></p>
+    </div>
+  </section>
+
+  <!-- The whole year, to take with you -->
+  <section id="final" class="paper wide-paper" hidden aria-labelledby="finalTitle">
+    <h2 id="finalTitle" data-t="finalTitle"></h2>
+    <p class="scene" id="finalLine"></p>
+    <ol class="days" id="plans"></ol>
+    <div class="row wrap">
+      <button class="btn main" id="calendar" type="button" data-t="calendar"></button>
+      <button class="btn plain" id="card" type="button" data-t="card"></button>
+    </div>
+    <div class="part">
+      <p class="firki" data-t="firki"></p>
+      <label class="field"><span class="sr" data-t="myName"></span><input id="myName" maxlength="30" autocomplete="given-name" data-hint="myName"></label>
+      <div class="row wrap">
+        <button class="btn yes" id="whatsapp" type="button" data-t="whatsapp"></button>
+        <button class="link" id="copy" type="button" data-t="copyLink"></button>
+      </div>
+    </div>
+    <div class="row wrap part links">
+      <button class="link" id="toWind" type="button" data-t="windLink" hidden></button>
+      <button class="link" id="seeAfter" type="button" data-t="seeAfter"></button>
+      <button class="link" id="restart" type="button" data-t="restart"></button>
+    </div>
+    <p class="note" id="keptNote" hidden><span data-t="keptHere"></span> <button class="link" id="forgetNow" type="button" data-t="keptForget"></button></p>
+  </section>
+
+  <!-- Coming back in January -->
+  <section id="kept" class="paper" hidden aria-labelledby="keptTitle">
+    <p class="note" id="preview" hidden></p>
+    <h2 id="keptTitle"></h2>
+    <p class="scene" id="keptLine"></p>
+    <div class="next" id="keptNext"></div>
+    <div class="row wrap">
+      <button class="btn main" id="keptCall" type="button" data-t="keptCall"></button>
+      <button class="btn plain" id="missed" type="button" data-t="missed"></button>
+    </div>
+    <p class="note" id="keptMisses"></p>
+    <div class="row wrap part links">
+      <button class="link" id="keptYear" type="button" data-t="keptYear"></button>
+      <button class="link" id="keptForget" type="button" data-t="keptForget"></button>
+    </div>
+  </section>
+
+  <!-- What the next two weeks will bring -->
+  <section id="wind" class="paper" hidden aria-labelledby="windTitle">
+    <h2 id="windTitle" data-t="windTitle"></h2>
+    <p class="scene" data-t="windLine"></p>
+    <form class="typed" id="askWind">
+      <label class="sr" for="city" data-t="windCity"></label>
+      <input id="city" maxlength="40" autocomplete="address-level2" data-hint="windCity">
+      <button class="btn small" id="goWind" data-t="windGo"></button>
+    </form>
+    <p class="note" id="windNote" role="status"></p>
+    <ol class="days" id="gusts"></ol>
+    <div class="row wrap">
+      <button class="btn main" id="flyWind" type="button" data-t="windFly" hidden></button>
+      <button class="link" id="windBack" type="button" data-t="back"></button>
+    </div>
+  </section>
+
+  <!-- For the friend who holds the spool -->
+  <section id="friend" class="paper wide-paper" hidden aria-labelledby="friendTitle">
+    <h2 id="friendTitle" dir="auto"></h2>
+    <p class="scene" id="friendLine" dir="auto"></p>
+    <ol class="days" id="friendDays"></ol>
+    <p class="firki" id="friendAsk" dir="auto"></p>
+    <div class="row wrap">
+      <button class="btn main" id="friendDates" type="button" data-t="friendDates"></button>
+      <button class="btn plain" id="friendOwn" type="button" data-t="friendOwn"></button>
+    </div>
+    <label class="read-in" id="readIn"><span data-t="readIn"></span> <select id="readLang"></select></label>
+    <p class="note" id="friendNote" role="status"></p>
+  </section>
+
+  <section id="waiting" hidden></section>
+</main>
+
+<p class="shout" id="shout" aria-hidden="true" hidden></p>
+<p class="tip" id="tip" role="status" hidden></p>
+<p class="busy on-sky" id="busy" role="status" hidden></p>
+<p class="demo" id="demo" data-t="demo" hidden></p>
+
+<dialog id="how" aria-labelledby="howTitle">
+  <h2 id="howTitle" data-t="how"></h2>
+  <div id="howBody"></div>
+  <form method="dialog"><button class="btn main" data-t="close"></button></form>
+</dialog>
+
+<noscript><p class="noscript">Hazaar Patang needs JavaScript to fly its kites.</p></noscript>
+</body>
+</html>

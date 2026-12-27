@@ -1,0 +1,19 @@
+{
+  "name": "hazaar-patang",
+  "version": "1.0.0",
+  "description": "A thousand versions of your 2027, flown as kites. Practise the phone call that cuts yours.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/sim.test.mjs test/duel.test.mjs test/page.test.mjs test/sarvam.test.mjs test/readme.test.mjs",
+    "calibrate": "node scripts/calibrate.mjs",
+    "prove": "node scripts/prove.mjs",
+    "judge": "node scripts/judge.mjs",
+    "record": "node scripts/record-sample.mjs",
+    "languages": "node scripts/check-languages.mjs",
+    "setup:cowork": "node scripts/setup-cowork.mjs"
+  }
+}
