@@ -70,7 +70,10 @@ test('a typed story becomes facts', async () => {
   assert.equal(r.body.facts.quitMonth, 3);
   assert.equal(r.body.facts.comesBackEasily, 'no');
   fake.script.sure = 0.4;
-  const unsure = await post('story', { text: 'Gym, and then it just stopped somewhere.', lang: 'en-IN' });
+  const unsure = await post('story', {
+    text: 'Gym, and then it just stopped somewhere.',
+    lang: 'en-IN',
+  });
   assert.equal(unsure.body.facts.quitMonth, 0, 'no month is better than a guessed one');
   assert.equal(unsure.body.facts.comesBackEasily, 'unknown');
   clean();
@@ -87,8 +90,14 @@ test('a spoken story goes through Dictate and keeps the language it was spoken i
 test('a story typed in Tamil on the English page is answered in Tamil', async () => {
   const r = await post('story', { text: 'தினமும் காலையில் அரை மணி நேரம் நடக்கணும்.', lang: 'en-IN' });
   assert.equal(r.body.lang, 'ta-IN');
-  assert.equal((await post('story', { text: 'roz subah gym jaana hai', lang: 'hi-IN' })).body.lang, 'hi-IN');
-  assert.equal((await post('story', { text: 'मला रोज चालायचं आहे.', lang: 'mr-IN' })).body.lang, 'mr-IN');
+  assert.equal(
+    (await post('story', { text: 'roz subah gym jaana hai', lang: 'hi-IN' })).body.lang,
+    'hi-IN',
+  );
+  assert.equal(
+    (await post('story', { text: 'मला रोज चालायचं आहे.', lang: 'mr-IN' })).body.lang,
+    'mr-IN',
+  );
   clean();
 });
 
@@ -117,28 +126,38 @@ test('distress stops the game', async () => {
   })).body, { crisis: true });
 });
 
-test('the year is twelve dated days, and Prism is asked about you and about an average person', async () => {
-  const r = await post('year', {
-    facts: { resolution: 'Gym', people: [], life: '' },
-    words: 'Gym',
-    lang: 'hi-IN',
-  });
-  assert.equal(r.status, 200);
-  assert.equal(r.body.days.length, 12);
-  assert.equal(r.body.oddsFrom, 'prism');
-  assert.deepEqual(r.body.days.map((d) => d.day), r.body.days.map((d) => d.day).sort((a, b) => a - b));
-  const prism = fake.seen.filter((s) => s.path === '/v2/systemone');
-  assert.equal(prism.length, 2);
-  for (const p of prism) assert.equal(Object.keys(p.fields.questions).length, 24);
-  assert.ok(prism.some((p) => p.fields.state.about?.startsWith('An average adult in India')));
-  const writer = fake.seen.find((s) => s.path === '/v2/chat/completions').fields;
-  assert.equal(writer.reasoning_effort, null, 'thinking and a strict schema do not mix');
-  assert.match(writer.messages[0].content, /Exactly twelve different days/, 'the schema is said in words');
-  for (const d of r.body.days) {
-    assert.ok(d.hold > 0.05 && d.hold < 0.95 && d.back > 0.05 && d.back < 0.95);
-  }
-  clean();
-});
+test(
+  'the year is twelve dated days, and Prism is asked about you and about an average person',
+  async () => {
+    const r = await post('year', {
+      facts: { resolution: 'Gym', people: [], life: '' },
+      words: 'Gym',
+      lang: 'hi-IN',
+    });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.days.length, 12);
+    assert.equal(r.body.oddsFrom, 'prism');
+    assert.deepEqual(
+      r.body.days.map((d) => d.day),
+      r.body.days.map((d) => d.day).sort((a, b) => a - b),
+    );
+    const prism = fake.seen.filter((s) => s.path === '/v2/systemone');
+    assert.equal(prism.length, 2);
+    for (const p of prism) assert.equal(Object.keys(p.fields.questions).length, 24);
+    assert.ok(prism.some((p) => p.fields.state.about?.startsWith('An average adult in India')));
+    const writer = fake.seen.find((s) => s.path === '/v2/chat/completions').fields;
+    assert.equal(writer.reasoning_effort, null, 'thinking and a strict schema do not mix');
+    assert.match(
+      writer.messages[0].content,
+      /Exactly twelve different days/,
+      'the schema is said in words',
+    );
+    for (const d of r.body.days) {
+      assert.ok(d.hold > 0.05 && d.hold < 0.95 && d.back > 0.05 && d.back < 0.95);
+    }
+    clean();
+  },
+);
 
 test('a spoken answer is heard word for word, judged, answered and voiced', async () => {
   const r = await post('duel', {
@@ -173,12 +192,42 @@ test('a resolution with a comma in it still reaches Saaras as separate hints', a
   clean();
 });
 
+test('a call with nonsense in it is still a call', async () => {
+  const r = await post('duel', {
+    lang: 'en-IN',
+    resolution: 'Gym',
+    day: DAY,
+    text: 'No, I am going.',
+    history: 'x',
+    strengths: { a: 1 },
+  });
+  assert.equal(r.status, 200);
+  assert.equal((await post('duel', {
+      lang: 'en-IN',
+      resolution: 'Gym',
+      day: DAY,
+      text: 'No.',
+      history: [null, 4],
+    })).status, 200);
+  assert.equal(
+    (await post('duel', { lang: 'xx', resolution: 'Gym', day: DAY, text: 'No.' })).status,
+    400,
+  );
+});
+
 test('the caller only gives up when the whole call was won', async () => {
   const told = async (extra) => {
     fake.seen.length = 0;
-    await post('duel', { lang: 'en-IN', resolution: 'Gym', day: DAY, text: 'No, I am going.', ...extra });
+    await post('duel', {
+      lang: 'en-IN',
+      resolution: 'Gym',
+      day: DAY,
+      text: 'No, I am going.',
+      ...extra,
+    });
     return fake.seen.find((s) => s.path === '/v2/chat/completions').fields.messages[0].content;
   };
+
   assert.match(await told({}), /They are standing firm/);
   assert.match(await told({ last: true, strengths: [0.8, 0.8] }), /They have just beaten you/);
   assert.match(await told({ last: true, strengths: [0, 0.1] }), /They have given in/);
@@ -315,6 +364,10 @@ test('the wind agent is asked once, looked in on, and only dated, sourced gusts 
     ['wind0', 4, 20, 'The fog'],
     ['wind1', 8, 21, 'Imran'],
   ]);
+  assert.ok(
+    gusts.every((g) => /[.!?]$/.test(g.why)),
+    'an event never ends half way through a sentence',
+  );
   assert.ok(gusts.every((g) => g.hold > 0 && g.hold < 1 && g.source.startsWith('https://')));
   delete process.env.COWORK_AGENT_ID;
 });
@@ -402,7 +455,10 @@ test('copies of the server share one daily budget', async () => {
   await line('The first line also reports what was spent before.');
   const [day, before] = [...store][0];
   assert.match(day, /^spent-20/);
-  await Promise.all([line('A line of forty letters, more or less...'), line('Another one, exactly as long as the other')]);
+  await Promise.all([
+    line('A line of forty letters, more or less...'),
+    line('Another one, exactly as long as the other'),
+  ]);
   const added = store.get(day) - before;
   assert.ok(Math.abs(added - 0.162) < 0.001, `both lines were counted: ${added}`);
   store.set(day, 499.999); // another copy has been busy

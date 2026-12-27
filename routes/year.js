@@ -2,7 +2,12 @@
 import { api, charge, cut, ownScript, spokenLine, UserError } from '../lib/http.js';
 import { chat, decide } from '../lib/sarvam.js';
 import {
-  averagePerson, isLang, oddsQuestions, packOf, yearSchema, yearSystem,
+  averagePerson,
+  isLang,
+  oddsQuestions,
+  packOf,
+  yearSchema,
+  yearSystem,
 } from '../lib/prompts.js';
 import { byId } from '../public/js/days2027.js';
 import { PLAN_SHIFT } from '../public/js/sim.js';
@@ -73,7 +78,7 @@ export default api(async ({ facts, words, lang }) => {
       ...byId[d.id],
       title: ownScript(cut(d.title, 60), lang) || packOf(lang).days[d.id].title,
       when: cut(d.when, 20),
-      scene: ownScript(cut(d.scene, 140), lang),
+      scene: ownScript(spokenLine(d.scene, '', 140), lang),
       caller: cut(d.caller, 40).replace(/^\p{Ll}/u, (c) => c.toUpperCase()),
       gender: d.gender,
       open: ownScript(spokenLine(d.open, d.caller), lang),

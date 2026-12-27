@@ -1,9 +1,7 @@
 // One exchange on the phone. Saaras hears every "umm", Prism judges the answer, Sarvam 105B replies as the caller, Bulbul speaks it.
 import { api, audioFrom, charge, cut, spokenLine, UserError } from '../lib/http.js';
 import { chat, decide, hear } from '../lib/sarvam.js';
-import {
-  callerSystem, duelQuestions, isLang, planSchema, planSystem,
-} from '../lib/prompts.js';
+import { callerSystem, duelQuestions, isLang, planSchema, planSystem } from '../lib/prompts.js';
 import { countUms, grip, outcome } from '../public/js/duel.js';
 import { voice } from './say.js';
 
@@ -22,6 +20,11 @@ export default api(async ({
   if (!isLang(lang) || !day?.caller || !resolution) {
     throw new UserError(400, 'bad_request', 'The call is missing.');
   }
+  const list = (x) => Array.isArray(x) ? x : [];
+  const turns = list(history).slice(-6).map((t) => ({
+    who: t?.who === 'you' ? 'you' : 'caller',
+    text: cut(t?.text, 300),
+  }));
   let reply = cut(text, 400), ums = 0;
   if (audio) {
     charge(0.3);
@@ -36,10 +39,7 @@ export default api(async ({
   if (!reply) {
     throw new UserError(422, 'no_sound', 'I could not hear anything. Hold the button while you speak.');
   }
-  const said = history.slice(-6).map((t) => ({
-    who: t.who === 'you' ? 'person' : 'caller',
-    said: cut(t.text, 300),
-  }));
+  const said = turns.map((t) => ({ who: t.who === 'you' ? 'person' : 'caller', said: t.text }));
   charge(0.05);
   const a = await decide({
       habit: cut(resolution, 80),
@@ -53,8 +53,12 @@ export default api(async ({
   charge(0.1);
   const firm = strength >= 0.5;
   const over = last || part === 'tomorrow' && firm;
-  const all = [...strengths.slice(0, 2).map((x) => Number(x) || 0), strength];
-  const aim = over ? (outcome(all, part) >= 0.5 ? 'beaten' : 'won') : firm ? 'firm' : 'weak';
+  const all = [...list(strengths).slice(0, 2).map((x) => Number(x) || 0), strength];
+  const aim = over
+    ? (outcome(all, part) >= 0.5 ? 'beaten' : 'won')
+    : firm
+    ? 'firm'
+    : 'weak';
   const line = spokenLine(await chat({
       model: 'sarvam-105b-conversations',
       temperature: 0.8,
@@ -70,9 +74,9 @@ export default api(async ({
             part,
             aim,
           }),
-        }, ...history.slice(-6).map((t) => ({
+        }, ...turns.map((t) => ({
           role: t.who === 'you' ? 'user' : 'assistant',
-          content: cut(t.text, 300),
+          content: t.text,
         })), { role: 'user', content: reply }],
     }), day.caller);
   const spoken = await voice({

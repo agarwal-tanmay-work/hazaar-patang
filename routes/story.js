@@ -3,7 +3,12 @@
 import { api, audioFrom, charge, cut, langOf, UserError } from '../lib/http.js';
 import { chat, decide, dictate, parseLoose } from '../lib/sarvam.js';
 import {
-  factsFrom, isLang, storyQuestions, storyRules, storySchema, storySystem,
+  factsFrom,
+  isLang,
+  storyQuestions,
+  storyRules,
+  storySchema,
+  storySystem,
 } from '../lib/prompts.js';
 
 const CODES = { 'or-IN': 'od-IN' };
@@ -27,13 +32,13 @@ export default api(async ({ audio, text, lang }) => {
   const [prism, written] = await Promise.all([
     decide({ what_they_said: words }, storyQuestions),
     facts?.resolution ? facts : chat({
-      system: storySystem(heard),
-      user: words,
-      schema: storySchema(heard),
-      name: 'story',
-      temperature: 0.1,
-      maxTokens: 700,
-    }),
+        system: storySystem(heard),
+        user: words,
+        schema: storySchema(heard),
+        name: 'story',
+        temperature: 0.1,
+        maxTokens: 700,
+      }),
   ]);
   if (prism.distress.noul > 0.75) return { crisis: true };
   facts = written;

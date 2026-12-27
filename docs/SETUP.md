@@ -45,9 +45,13 @@ npm run prove
 
 This plays the whole app through its own endpoints with your key: a typed story, a spoken story, the year, the odds, a voice, an answer, a kite, a translation, a photo, a cloned voice, the wind agent and the live line. Then Bulbul speaks one line in each of 11 languages and Saaras writes down what it hears.
 
-It takes about two minutes and costs about ₹10. The full record goes to `docs/LIVE-CHECK.md`, and a summary replaces the status block in the README. Failures are written down too.
+It takes about a minute and costs about ₹8. The full record goes to `docs/LIVE-CHECK.md`, and a summary replaces the status block in the README. Failures are written down too.
 
-Cowork and Voice Agents will say "not set up yet" until you have done steps 6 and 7. Run it again after those.
+Cowork and Voice Agents will say "not set up yet" until you have done steps 6 and 7. After those, check only the new one, and the other results stay as they are:
+
+```bash
+npm run prove -- "Voice Agents"
+```
 
 ## 4. Give the sample real voices
 

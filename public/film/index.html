@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hazaar Patang, the film</title>
+  <meta name="description" content="Two minutes with the running app: a phone call from 13 February, a thousand kites, and what one answer is worth.">
+  <meta name="theme-color" content="#0f1838">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Hazaar Patang: a phone call from 13 February">
+  <meta property="og:description" content="Two minutes with the running app. Every voice is Sarvam's Bulbul.">
+  <meta property="og:url" content="https://hazaar-patang.vercel.app/film/">
+  <meta property="og:image" content="https://hazaar-patang.vercel.app/film/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..800&family=Anek+Latin:wght@400..800&display=swap">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; align-content: center; gap: clamp(18px, 3vh, 34px); padding: clamp(18px, 4vw, 56px); background: linear-gradient(#0f1838, #3a2f5c 62%, #9a5a68); color: #fff4dd; font: 400 1.12rem/1.5 "Anek Latin", "Anek Devanagari", system-ui, sans-serif; }
+    main { width: min(100%, 1180px, 150svh); margin: 0 auto; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #0a0618; box-shadow: 0 30px 80px rgba(8, 4, 20, .55); }
+    h1 { margin: 0 0 clamp(14px, 2.4vh, 24px); font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.08; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+    p { margin: clamp(14px, 2.4vh, 22px) 0 0; max-width: 64ch; }
+    a { color: #ffd27a; text-underline-offset: .2em; }
+    a.main { display: inline-block; margin-right: 22px; padding: .62em 1.2em; border-radius: 8px; background: #d81e6b; color: #fff; font-weight: 650; text-decoration: none; }
+    a.main:hover { background: #b8175a; }
+    a:focus-visible, video:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>A phone call from 13 February</h1>
+    <video controls playsinline preload="metadata" poster="/film/poster.jpg" src="/film/hazaar-patang.mp4">
+      <track kind="captions" srclang="en" label="English" src="/film/captions.vtt">
+    </video>
+    <p><a class="main" href="/">Fly yours</a> <a href="https://github.com/agarwal-tanmay-work/hazaar-patang">Read the code</a></p>
+    <p>This is the running app, filmed frame by frame. Every voice in it is Sarvam's Bulbul, and the music was written for it.</p>
+  </main>
+</body>
+</html>

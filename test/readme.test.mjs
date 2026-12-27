@@ -64,8 +64,12 @@ test('the counts in the README are the real ones', () => {
   assert.equal(new Set(replies.map((r) => r.lang)).size, 11);
   says(`${replies.length} answers in all eleven languages`);
   says(`on ${replies.filter((r) => r.fresh).length} answers kept aside`);
-  const recorded = new Set(SPOKEN.flatMap((l) => [...SAMPLE.days.map((d) => d.id), 'tomorrow'].map((d) => voiceFor(l, d))));
-  says(`${Object.keys(JSON.parse(text('public/voice/manifest.json'))).length} lines, in ${recorded.size} different voices`);
+  const recorded = new Set(
+    SPOKEN.flatMap((l) => [...SAMPLE.days.map((d) => d.id), 'tomorrow'].map((d) => voiceFor(l, d))),
+  );
+  says(
+    `${Object.keys(JSON.parse(text('public/voice/manifest.json'))).length} lines, in ${recorded.size} different voices`,
+  );
 
   const tests = readdirSync(new URL('test/', root)).filter((f) => f.endsWith('.test.mjs')).reduce(
     (sum, f) => sum + text(`test/${f}`).match(/^test\(/gm).length,

@@ -5,7 +5,9 @@ import { isLang, kiteSystem } from '../lib/prompts.js';
 
 // Told as a sentence, not as data: with bare fields the model sometimes brought a cut kite back to life.
 const whatHappened = ({ resolution, cutOn, why, missed }) => {
-  const came = missed.length ? `It missed "${missed.join('", "')}" and came back each time.` : 'It never missed a hard day.';
+  const came = missed.length
+    ? `It missed "${missed.join('", "')}" and came back each time.`
+    : 'It never missed a hard day.';
   return cutOn
     ? `This version of the year kept up "${resolution}" until ${cutOn}, then stopped for good. ${why ? `What ended it: "${why}".` : 'Nothing special ended it. It just faded.'} ${missed.length ? `Before that: ${came}` : ''}`
     : `This version of the year is still keeping up "${resolution}" on 31 December 2027. ${came}`;

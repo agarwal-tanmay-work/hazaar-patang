@@ -1,0 +1,160 @@
+{
+ "results": [
+  {
+   "product": "Sarvam 105B",
+   "what": "Reads a typed story into facts",
+   "state": "works",
+   "seconds": 0.5,
+   "seen": "Gym, three mornings a week; stopped in month 3; pulled away by Rohit",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Sarvam 105B + Prism",
+   "what": "Writes the risky days and sets the odds for all of them",
+   "state": "works",
+   "seconds": 3,
+   "seen": "12 days. First really cold morning: “I have extra folds and the room is still dark. Stay here and let the winter do the work.” holds 0.79, comes back 0.60",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Bulbul v4 Flash",
+   "what": "A quilt speaks",
+   "state": "works",
+   "seconds": 0.7,
+   "seen": "simran_hi_latenight, 51 KB of mp3",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Dictate",
+   "what": "Hears a story in Hindi with English words mixed in",
+   "state": "works",
+   "seconds": 2.5,
+   "seen": "(hi-IN) मैं हफ़्ते में तीन दिन gym जाना चाहती हूँ। पिछले साल March में छूट गया। मेरा cousin Rohit देर रात तक रोक लेता है, और एक दिन छूटा तो पूरा हफ़्ता गया।",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Saaras v4",
+   "what": "Hears a spoken answer, which Prism then judges and 105B replies to",
+   "state": "works",
+   "seconds": 1.7,
+   "seen": "heard “No, I am leaving now, and I will be back by nine.” (0% of words wrong), grip 0.65, reply “Arre, you are missing the best of the sangeet right now. Just one dance with me before you rush off, na?”",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Token Factory",
+   "what": "DeepSeek writes one kite’s diary line",
+   "state": "works",
+   "seconds": 0.5,
+   "seen": "Gym three mornings a week, then the cousin's wedding week arrived and that was that. Holi weekend came and went without it, but this time the routine just didn't come back.",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Mayura and Sarvam Translate",
+   "what": "Put a plan into Tamil and into Urdu for a friend",
+   "state": "works",
+   "seconds": 1.3,
+   "seen": "இன்னைக்கு ten minutes. அதுவும் count ஆகும். / آج دس منٹ۔ یہ اب بھی شمار ہوگا۔",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Document AI",
+   "what": "Reads a made-up gym card and finds the month it went quiet",
+   "state": "works",
+   "seconds": 6.6,
+   "seen": "attendance, 15 visits found, quiet after month 3",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Content Studio (cloning)",
+   "what": "Speaks a note in the voice of a clip. Here the clip is itself a Bulbul voice",
+   "state": "works",
+   "seconds": 1.7,
+   "seen": "56 KB of audio",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Cowork",
+   "what": "An agent searches the web for the next two weeks in Pune",
+   "state": "works",
+   "seconds": 25.4,
+   "seen": "Vijay Stambh day at Perne Phata (Traffic restrictions are in force around Perne Phata for the Koregaon Bhima Vijay Stambh anniversary, with Pune-Nagar Road closed to general traffic between Kharadi Bypass and Perne village until midnight on 1 January.) https:/",
+   "when": "27 December at 7:13 pm"
+  },
+  {
+   "product": "Voice Agents",
+   "what": "Opens a one-time line for a live call",
+   "state": "not set up yet",
+   "seconds": 0.1,
+   "seen": "not set up yet: see docs/SETUP.md",
+   "when": "27 December at 7:13 pm"
+  }
+ ],
+ "spoken": [
+  {
+   "lang": "bn-IN",
+   "text": "আজ দশ মিনিট। সেটাও গোনা হবে।",
+   "heard": "আজ দশ মিনিট সেটাও গোনা হবে",
+   "wrong": 0
+  },
+  {
+   "lang": "en-IN",
+   "text": "Ten minutes today. That still counts.",
+   "heard": "Ten minutes today, that still counts.",
+   "wrong": 0
+  },
+  {
+   "lang": "gu-IN",
+   "text": "આજે દસ મિનિટ. એ પણ ગણાશે.",
+   "heard": "આજે દસ મિનિટ એ પણ ગણાશે",
+   "wrong": 0
+  },
+  {
+   "lang": "hi-IN",
+   "text": "आज दस मिनट। वह भी गिना जाएगा।",
+   "heard": "आज दस मिनट वह भी गिना जाएगा।",
+   "wrong": 0
+  },
+  {
+   "lang": "kn-IN",
+   "text": "ಇವತ್ತು ಹತ್ತು ನಿಮಿಷ. ಅದೂ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತದೆ.",
+   "heard": "ಇವತ್ತು ಹತ್ತು ನಿಮಿಷ ಅದೂ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತದೆ",
+   "wrong": 0
+  },
+  {
+   "lang": "ml-IN",
+   "text": "ഇന്ന് പത്ത് മിനിറ്റ്. അതും കണക്കിൽ വരും.",
+   "heard": "ഇന്ന് പത്ത് മിനിറ്റ് അതും കണക്കിൽ വരും",
+   "wrong": 0
+  },
+  {
+   "lang": "mr-IN",
+   "text": "आज दहा मिनिटं. तेही मोजलं जाईल.",
+   "heard": "आज दहा मिनिटं तेही मोजलं जाईल",
+   "wrong": 0
+  },
+  {
+   "lang": "od-IN",
+   "text": "ଆଜି ଦଶ ମିନିଟ୍। ସେଇଟା ବି ଗଣାଯିବ।",
+   "heard": "ଆଜି ଦଶ ମିନିଟ୍ ସେଇଟା ବି ଗଣାଯିବ",
+   "wrong": 0
+  },
+  {
+   "lang": "pa-IN",
+   "text": "ਅੱਜ ਦਸ ਮਿੰਟ। ਉਹ ਵੀ ਗਿਣੇ ਜਾਣਗੇ।",
+   "heard": "ਅੱਜ ਦਸ ਮਿੰਟ ਉਹ ਵੀ ਗਿਣੇ ਜਾਣਗੇ",
+   "wrong": 0
+  },
+  {
+   "lang": "ta-IN",
+   "text": "இன்று பத்து நிமிடம். அதுவும் கணக்கில் வரும்.",
+   "heard": "இன்று பத்து நிமிடம் அதுவும் கணக்கில் வரும்",
+   "wrong": 0
+  },
+  {
+   "lang": "te-IN",
+   "text": "ఈరోజు పది నిమిషాలు. అది కూడా లెక్కే.",
+   "heard": "ఈరోజు పది నిమిషాలు అది కూడా లెక్కే",
+   "wrong": 0
+  }
+ ]
+}

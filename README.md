@@ -2,13 +2,19 @@
 
 **A thousand versions of your 2027, flown as kites. Then a phone call from the day yours was cut.**
 
-**[Open the live app](https://hazaar-patang.vercel.app)**. Nothing to install, no account, and the sample needs no microphone.
+**[Open the live app](https://hazaar-patang.vercel.app)** · **[Watch the film](https://hazaar-patang.vercel.app/film/)** (two minutes, with sound)
+
+Nothing to install, no account, and the sample needs no microphone.
 
 [![tests](https://github.com/agarwal-tanmay-work/hazaar-patang/actions/workflows/tests.yml/badge.svg)](https://github.com/agarwal-tanmay-work/hazaar-patang/actions/workflows/tests.yml)
 
 ![A year goes by in the sky. A thousand kites start in January, risky days cut them, and the 81 that reach December spell their own number.](docs/images/flight.webp)
 
 *This is the running app, sped up.*
+
+[![A phone in the evening sky is ringing. Beside it: this is a phone call from 13 February.](docs/images/film.jpg)](https://hazaar-patang.vercel.app/film/)
+
+*The film: two minutes with the running app. Every voice in it is Bulbul.*
 
 Tell it your New Year's resolution, out loud, in your own language. It flies a thousand kites, and every one of them is you in a different 2027. The year runs from January to December while risky days cut the strings: the first cold morning, a cousin's wedding, the March rush. On 31 December the kites that are left spell out how many of you made it.
 
@@ -18,9 +24,19 @@ Then the day that cut the most of them phones you. It is your cousin Rohit, the 
 | --- | --- |
 | Made for | Sarvam Year-End Hackathon, 25 to 30 December 2026 |
 | Track | Hit the Gym |
-| Sarvam products | All 11 on the hackathon page, each with a job of its own ([the list](#every-sarvam-product-and-its-job)) |
+| Sarvam products | All 11 on the hackathon page, each with a job of its own ([the list](#every-sarvam-product-and-its-job)). Ten run on the live site. The eleventh, Voice Agents, is built and waits for one agent that can only be made by hand in Sarvam's dashboard |
 | Languages | 11 languages, for the calls and for every page |
 | To run it | Node 22 or newer. Nothing to install, and no key needed for the sample |
+
+## If you are judging this
+
+| The question | The short answer | Check it yourself |
+| --- | --- | --- |
+| Does it work? | Yes, from the first screen to the second flight. The sample needs nothing. Your own story runs on Sarvam, live | [Open the app](https://hazaar-patang.vercel.app), or read [what each product answered](docs/LIVE-CHECK.md) |
+| Is Sarvam at the heart of it? | The story, the twelve days, the odds, every voice, every judgement and every reply come from Sarvam. Without it there are only kites | [Every product, and its job](#every-sarvam-product-and-its-job) |
+| Is it useful? | It works on the moment that decides a resolution: the day you miss, and whether you come back | [Why it exists](#why-it-exists) |
+| Is it a new idea? | The temptation speaks first, on the phone, while the day is still months away, and you can count what your answer is worth | [What happens, step by step](#what-happens-step-by-step) |
+| Is it finished? | Eleven languages with their own jokes, keyboard and screen reader support, a page for the friend who helps, 61 tests, and its limits written down | [Limits](#limits), [how it is tested](#how-it-is-tested) |
 
 ## Contents
 
@@ -66,21 +82,21 @@ Open <http://localhost:4527> and press **Fly Riya's kites**. You do not need an 
 ## Where it stands today
 
 <!-- proof:start -->
-**Last live check: 27 December 2026 at 5:44 pm IST. 9 of 11 worked with a real Sarvam key.**
+**10 of 11 worked with a real Sarvam key. Last run: 27 December 2026 at 7:13 pm IST.**
 
-| Product | What it did | Result | Time |
+| Product | What it did | Result | Took |
 | --- | --- | --- | --- |
-| Sarvam 105B | Reads a typed story into facts | works | 0.7 s |
-| Bulbul v4 Flash | A quilt speaks | works | 0.6 s |
-| Dictate | Hears a story in Hindi with English words mixed in | works | 2.2 s |
-| Sarvam 105B + Prism | Writes the risky days and sets the odds for all of them | works | 3.1 s |
+| Sarvam 105B | Reads a typed story into facts | works | 0.5 s |
+| Sarvam 105B + Prism | Writes the risky days and sets the odds for all of them | works | 3 s |
+| Bulbul v4 Flash | A quilt speaks | works | 0.7 s |
+| Dictate | Hears a story in Hindi with English words mixed in | works | 2.5 s |
+| Saaras v4 | Hears a spoken answer, which Prism then judges and 105B replies to | works | 1.7 s |
 | Token Factory | DeepSeek writes one kite’s diary line | works | 0.5 s |
-| Saaras v4 | Hears a spoken answer, which Prism then judges and 105B replies to | **failed** | 0.7 s |
-| Mayura and Sarvam Translate | Put a plan into Tamil and into Urdu for a friend | works | 1.4 s |
-| Voice Agents | Opens a one-time line for a live call | **failed** | 0.0 s |
-| Content Studio (cloning) | Speaks a note in the voice of a clip. Here the clip is itself a Bulbul voice | works | 2.1 s |
+| Mayura and Sarvam Translate | Put a plan into Tamil and into Urdu for a friend | works | 1.3 s |
 | Document AI | Reads a made-up gym card and finds the month it went quiet | works | 6.6 s |
-| Cowork | An agent searches the web for the next two weeks in Pune | works | 22.4 s |
+| Content Studio (cloning) | Speaks a note in the voice of a clip. Here the clip is itself a Bulbul voice | works | 1.7 s |
+| Cowork | An agent searches the web for the next two weeks in Pune | works | 25.4 s |
+| Voice Agents | Opens a one-time line for a live call | not set up yet | 0.1 s |
 
 Bulbul also spoke one line in each of 11 languages, and Saaras wrote down what it heard in 11 of them. In the middle language, 0% of words came back wrong, counting every spelling variant as wrong.
 
@@ -391,7 +407,7 @@ public/
   js/sound.js           wind, tanpura, dhol and telephone, made in the browser from nothing
   js/pages/             one file for each page
 scripts/                calibrate, prove, judge, record, languages, setup-cowork
-test/                   60 tests, and the two stand-ins they run against
+test/                   61 tests, and the two stand-ins they run against
 docs/                   setup, sources, decisions, and the reports the scripts write
 ```
 
@@ -465,8 +481,8 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 | Command | What it does | Cost |
 | --- | --- | --- |
 | `npm start` | Runs the app | |
-| `npm test` | Runs the 60 tests, with no key and no network | free |
-| `npm run prove` | Puts every Sarvam product through the app's own endpoints and writes down what happened | about ₹10 |
+| `npm test` | Runs the 61 tests, with no key and no network | free |
+| `npm run prove` | Puts every Sarvam product through the app's own endpoints and writes down what happened. Add a name, as in `-- "Voice Agents"`, to check only that one | about ₹8 for all |
 | `npm run record` | Records the sample's callers with Bulbul, once, in English and Hindi. Add `-- all` for every language | about ₹20, or ₹107 for all eleven |
 | `npm run judge` | Scores Prism on 76 answers that were labelled in advance | about ₹1 |
 | `npm run languages` | Asks Prism two questions about every line of every language file | about ₹1 a language |
@@ -483,7 +499,7 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 npm test
 ```
 
-60 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
+61 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
 
 | File | What it makes sure of |
 | --- | --- |

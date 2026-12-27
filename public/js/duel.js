@@ -46,4 +46,5 @@ const WEIGHT = [0.25, 0.3, 0.45];
 export const outcome = (strengths, part = 'day') =>
   part === 'day'
     ? strengths.reduce((sum, s, i) => sum + s * (WEIGHT[i] ?? 0), 0)
-    : strengths.at(-1) ?? 0;
+    : strengths.at(-1) ?? 0
+;

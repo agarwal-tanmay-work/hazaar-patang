@@ -21,19 +21,25 @@ const TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
 };
 // The same security headers as the live site, so a page that works here works there.
 const HEADERS = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).headers[0].headers;
-const LOCAL = process.env.SARVAM_BASE_URL ? ' ws://localhost:*' : ''; // the test stand-in answers calls on this computer
+const LOCAL = process.env.SARVAM_BASE_URL
+  ? ' ws://localhost:*'
+  : ''; // the test stand-in answers calls on this computer
 
 export const server = createServer(async (req, res) => {
-  for (const { key, value } of HEADERS) res.setHeader(key, value.replace(' wss:', `${LOCAL} wss:`));
+  for (const { key, value } of HEADERS) {
+    res.setHeader(key, value.replace(' wss:', `${LOCAL} wss:`));
+  }
   const { pathname } = new URL(req.url, 'http://x');
   if (pathname.startsWith('/api/')) return handle(req, res);
   const file = normalize(
-    join(root, 'public', pathname === '/' ? 'index.html' : decodeURIComponent(pathname)),
+    join(root, 'public', decodeURIComponent(pathname), pathname.endsWith('/') ? 'index.html' : ''),
   );
   if (!file.startsWith(join(root, 'public'))) {
     res.statusCode = 403;

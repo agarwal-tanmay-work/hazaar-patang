@@ -45,7 +45,7 @@ export const settings = {
             date: text('YYYY-MM-DD, inside the two dates you were given'),
             title: text('Under 40 characters'),
             when: text('A clock time that fits, such as 6:30 am'),
-            why: text('One plain sentence: what is happening, as the page says it'),
+            why: text('One plain sentence, under 30 words: what is happening, as the page says it'),
             scene: text('Under 90 characters. One concrete detail of that moment'),
             caller: text('Under 28 characters'),
             gender: { type: 'string', enum: ['female', 'male', 'object'] },

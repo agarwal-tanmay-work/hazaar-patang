@@ -51,7 +51,8 @@ test('Prism moves the study’s odds only by how you differ from an average pers
   assert.equal(compare(0.6, undefined, 0.5), 0.6);
   assert.ok(Math.abs(compare(0.72, 0.3, 0.3) - 0.72) < 1e-9, 'same as average: the study stands');
   assert.ok(compare(0.6, 0.8, 0.4) > 0.6 && compare(0.6, 0.1, 0.4) < 0.6);
-  const worst = compare(0.72, 0.0001, 0.9999), best = compare(0.72, 0.9999, 0.0001);
+  const worst = compare(0.72, 0.0001, 0.9999);
+  const best = compare(0.72, 0.9999, 0.0001);
   assert.ok(worst > 0.4 && best < 0.92, 'one story cannot empty the sky, or fill it');
 });
 

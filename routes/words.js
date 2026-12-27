@@ -9,6 +9,7 @@ const kept = new Map();
 const canRead = (l) => isLang(l) || ALSO_READ.some((x) => x.code === l);
 
 const keyOf = (text, from, to) => `${from}|${to}|${text}`;
+
 const keep = (key, value) => {
   kept.set(key, value);
   if (kept.size > 1000) kept.delete(kept.keys().next().value);
@@ -33,9 +34,14 @@ async function manyAtOnce(list, from, to) {
       some.push(waiting.shift());
     }
     charge(size / 1000 * 2);
-    const lines = (await translate({ text: some.join('\n'), from, to })).split('\n').map((x) => x.trim());
-    if (lines.length === some.length) some.forEach((x, i) => keep(keyOf(x, from, to), lines[i]));
-    else for (const x of some) await one(x, from, to);
+    const lines = (await translate({ text: some.join('\n'), from, to })).split(
+      '\n',
+    ).map((x) => x.trim());
+    if (lines.length === some.length) {
+      some.forEach((x, i) => keep(keyOf(x, from, to), lines[i]));
+    } else {
+      for (const x of some) await one(x, from, to);
+    }
   }
 }
 

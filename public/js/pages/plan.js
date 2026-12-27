@@ -5,7 +5,8 @@ import {
   current,
   download,
   el,
-  makeRoom, newRun,
+  makeRoom,
+  newRun,
   numberBox,
   planList,
   sayError,
@@ -23,6 +24,7 @@ import { sound } from '../sound.js';
 import { run } from './year.js';
 
 const best = (said) => [...said].sort((a, b) => b.strength - a.strength)[0]?.text || '';
+
 /** The plan is built from the answers that held. A "maybe later" from the first round has no place in it. */
 const firmOnes = (said) => {
   const firm = said.filter((x) => x.strength >= 0.5);
@@ -108,8 +110,11 @@ export async function saveCard() {
   const { left } = S.now;
   const site = location.host.replace(/^www\./, '');
   $('card').disabled = true; // drawing takes a second on an older phone
-  const blob = await makeCard({ left, resolution: S.sample ? '' : S.resolution, t, site })
-    .finally(() => { $('card').disabled = false; });
+  const blob = await makeCard({ left, resolution: S.sample ? '' : S.resolution, t, site }).finally(
+    () => {
+      $('card').disabled = false;
+    },
+  );
   const file = new File([blob], `hazaar-patang-${left}.png`, { type: 'image/png' });
   const text = `${t('shareText', { left })} ${location.origin}/?kites=${left}`;
   if (!navigator.canShare?.({ files: [file] }) || matchMedia('(pointer: fine)').matches) {

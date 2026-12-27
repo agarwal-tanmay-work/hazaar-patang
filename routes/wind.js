@@ -59,11 +59,11 @@ export function tidyGusts(list, { from, to }) {
           day,
           title: cut(g.title, 60),
           when: cut(g.when, 20),
-          scene: cut(g.scene, 140),
+          scene: spokenLine(g.scene, '', 140),
           caller: cut(g.caller, 40),
           gender: ['female', 'male', 'object'].includes(g.gender) ? g.gender : 'object',
           open: spokenLine(g.open, g.caller),
-          why: cut(g.why, 160),
+          why: spokenLine(g.why, '', 260),
           source,
         }];
     })

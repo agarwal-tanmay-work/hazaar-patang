@@ -149,7 +149,7 @@ export async function startFake() {
       for (const [id, q] of Object.entries(fields.questions)) {
         const extra = Object.keys(q).filter((k) => !['type', 'instructions', 'criteria'].includes(k));
         if (extra.length) problems.push(`prism: ${id} has ${extra}`);
-        const pick = { stopped: 'march', returns: 'no' }[id];
+        const pick = ({ stopped: 'march', returns: 'no' })[id];
         answers[id] = q.type === 'choice'
           ? { type: 'choice', choice: pick, confidence: 0.9, probabilities: { [pick]: script.sure } }
           : q.type === 'score'
@@ -168,13 +168,18 @@ export async function startFake() {
     }
     if (path === '/text-to-speech') {
       if (!VOICES.has(fields.speaker)) problems.push(`tts: no voice ${fields.speaker}`);
-      const sound = fields.output_audio_codec === 'wav' ? Buffer.alloc(90_000, 1).toString('base64') : 'QUJD';
+      const sound = fields.output_audio_codec === 'wav'
+        ? Buffer.alloc(90_000, 1).toString('base64')
+        : 'QUJD';
       return send(200, { request_id: 'r', audios: [sound] });
     }
     if (path === '/speech-to-text') {
       if (JSON.parse(fields.keyterms || '[]').some((k) => /[,;]/.test(k) || k.length > 64)) {
         return send(400, {
-          error: { code: 'invalid_request_error', message: 'Send each keyterm as a separate array item' },
+          error: {
+            code: 'invalid_request_error',
+            message: 'Send each keyterm as a separate array item',
+          },
         });
       }
       return send(200, {

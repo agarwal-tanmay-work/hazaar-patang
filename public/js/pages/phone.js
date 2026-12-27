@@ -128,9 +128,15 @@ async function speak(text, slot, audio = null) {
 
 /** No key and no recording: a soft hum keeps time with the words. */
 async function murmur(text, who, reveal, level) {
-  const pitch =
-    { cold: 150, wedding: 165, trip: 235, rain: 220, diwali: 205, latework: 215, tomorrow: 135 }[who] ||
-      175;
+  const pitch = ({
+      cold: 150,
+      wedding: 165,
+      trip: 235,
+      rain: 220,
+      diwali: 205,
+      latework: 215,
+      tomorrow: 135,
+    })[who] || 175;
   const seconds = sound.murmur(text, pitch) || text.length / 26;
   const beat = setInterval(() => level(0.3 + Math.random() * 0.6), 90);
   reveal(seconds);

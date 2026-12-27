@@ -30,11 +30,13 @@ export async function startApp() {
   const { server } = await import('../server.mjs');
   await new Promise((done) => server.listen(0, done));
   const base = `http://localhost:${server.address().port}`;
+
   const read = async (r) => {
     const body = await r.json();
     if (!r.ok) throw new Error(`${body.error?.code}: ${body.error?.message}`);
     return body;
   };
+
   return {
     post: (name, body) => fetch(`${base}/api/${name}`, {
       method: 'POST',
@@ -48,7 +50,11 @@ export async function startApp() {
 
 /** How many words went wrong, as a share of the words that were said. Punctuation and case do not count. */
 export function wordErrors(said, heard) {
-  const words = (s) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const words = (s) => s.toLowerCase()
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
   const a = words(said), b = words(heard);
   let row = b.map((_, j) => j + 1);
   row.unshift(0);
@@ -64,7 +70,9 @@ export function wordErrors(said, heard) {
 
 /** Reports only ever describe the real Sarvam. A run against the test stand-in prints what it saw and writes nothing. */
 export function report(path, text) {
-  if (process.env.SARVAM_BASE_URL) return console.log(`\nThis was the test stand-in, so ${path} was not written.`);
+  if (process.env.SARVAM_BASE_URL) {
+    return console.log(`\nThis was the test stand-in, so ${path} was not written.`);
+  }
   writeFileSync(new URL(path, root), text);
   console.log(`\nWritten to ${path}`);
 }
