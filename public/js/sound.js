@@ -11,7 +11,7 @@ const now = () => ctx.currentTime;
 const TANPURA = [98, 130.81, 130.81, 65.41]; // its four strings, always in this order
 
 function begin() {
-  if (ctx) return;
+  if (ctx || !globalThis.AudioContext) return; // a browser with no sound still gets the whole app
   ctx = new AudioContext();
   out = ctx.createGain();
   out.gain.value = muted ? 0 : 0.8;
@@ -41,6 +41,7 @@ function begin() {
 export const sound = {
   wake() {
     begin();
+    if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
     wind.gain.setTargetAtTime(0.05, now(), 1.2);
   },

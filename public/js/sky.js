@@ -80,6 +80,9 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
   const c = canvas.getContext('2d', { alpha: false });
   const litter = document.createElement('canvas');
   const lc = litter.getContext('2d');
+  const threads = document.createElement('canvas');
+  const tc = threads.getContext('2d');
+  let turn = 0;
   let w = 0;
   let h = 0;
   let dpr = 1;
@@ -258,6 +261,45 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
   }
 
   const sweep = () => lc.clearRect(0, 0, w, h);
+
+  /**
+   * A string from the hand to every kite. A thousand long curves cost far more than the kites themselves, so they have
+   * their own softer layer, drawn afresh in every second picture. The eye cannot tell, and the kites stay sharp.
+   */
+  function drawStrings() {
+    if (mode === 'duel') return;
+    const q = Math.min(dpr, 1.5), wide = Math.round(w * q), high = Math.round(h * q);
+    const resized = threads.width !== wide || threads.height !== high;
+    if (resized) {
+      threads.width = wide;
+      threads.height = high;
+    }
+    if (turn++ % 2 === 0 || resized) {
+      const hand = roofs.hand;
+      let up = 0;
+      tc.setTransform(q, 0, 0, q, 0, 0);
+      tc.clearRect(0, 0, w, h);
+      tc.beginPath();
+      for (const k of kites) {
+        if (k.st !== FLY || k.a <= 0.05 || k.wait > 0) continue;
+        up++;
+        tc.moveTo(hand.x, hand.y);
+        tc.quadraticCurveTo(
+          (hand.x + k.x) / 2,
+          (hand.y + k.y) / 2 + 26 + k.z * 26,
+          k.x,
+          k.y + k.s * 0.3,
+        );
+      }
+      const few = clamp(1 - up / 420);
+      tc.strokeStyle = look.light > 0.7
+        ? css([64, 40, 52], 0.1 + few * 0.2)
+        : css([255, 232, 196], 0.085 + few * 0.24);
+      tc.lineWidth = 0.55 + few * 0.35;
+      tc.stroke();
+    }
+    c.drawImage(threads, 0, 0, w, h);
+  }
 
   function release(k) {
     k.st = FALL;
@@ -693,25 +735,8 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
     c.drawImage(litter, 0, 0);
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const lean = clamp(0.5 * Math.sin(t * 0.37), -1, 1), hand = roofs.hand;
-    let up = 0;
-    c.beginPath();
-    for (const k of kites) {
-      if (k.st === FLY && k.a > 0.05 && k.wait <= 0) {
-        up++;
-        const mx = (hand.x + k.x) / 2, my = (hand.y + k.y) / 2 + 26 + k.z * 26;
-        c.moveTo(hand.x, hand.y);
-        c.quadraticCurveTo(mx, my, k.x, k.y + k.s * 0.3);
-      }
-    }
-    if (up && mode !== 'duel') {
-      const few = clamp(1 - up / 420);
-      c.strokeStyle = look.light > 0.7
-        ? css([64, 40, 52], 0.1 + few * 0.2)
-        : css([255, 232, 196], 0.085 + few * 0.24);
-      c.lineWidth = 0.55 + few * 0.35;
-      c.stroke();
-    }
+    const lean = clamp(0.5 * Math.sin(t * 0.37), -1, 1);
+    drawStrings();
 
     const put = (k) => {
       const s = k.s * sprites.scale;
@@ -978,6 +1003,7 @@ export function createSky(canvas, { onTap, still = false, fullDetail = false } =
         t += 1 / 60;
         step(1 / 60);
       }
+      turn = 0;
       draw();
     },
   };

@@ -36,7 +36,7 @@ Then the day that cut the most of them phones you. It is your cousin Rohit, the 
 | Is Sarvam at the heart of it? | The story, the twelve days, the odds, every voice, every judgement and every reply come from Sarvam. Without it there are only kites | [Every product, and its job](#every-sarvam-product-and-its-job) |
 | Is it useful? | It works on the moment that decides a resolution: the day you miss, and whether you come back | [Why it exists](#why-it-exists) |
 | Is it a new idea? | The temptation speaks first, on the phone, while the day is still months away, and you can count what your answer is worth | [What happens, step by step](#what-happens-step-by-step) |
-| Is it finished? | Eleven languages with their own jokes, keyboard and screen reader support, a page for the friend who helps, 62 tests, and its limits written down | [Limits](#limits), [how it is tested](#how-it-is-tested) |
+| Is it finished? | Eleven languages with their own jokes, keyboard and screen reader support, a page for the friend who helps, 64 tests, and its limits written down | [Limits](#limits), [how it is tested](#how-it-is-tested) |
 
 ## Contents
 
@@ -407,7 +407,7 @@ public/
   js/sound.js           wind, tanpura, dhol and telephone, made in the browser from nothing
   js/pages/             one file for each page
 scripts/                calibrate, prove, judge, record, languages, setup-cowork
-test/                   62 tests, and the two stand-ins they run against
+test/                   64 tests, and the two stand-ins they run against
 docs/                   setup, sources, decisions, and the reports the scripts write
 ```
 
@@ -416,7 +416,7 @@ docs/                   setup, sources, decisions, and the reports the scripts w
 - **Nothing to install.** A judge needs Node and one command. There is no dependency to go stale and none to audit.
 - **Every heap is made of the real kites.** Nothing on the screen is decoration pretending to be data.
 - **Late answers are dropped.** If you move on while a request is still out, its answer can never appear on the wrong page.
-- **It gets softer, not slower.** If a device cannot keep up, the sky is drawn with fewer pixels so that the kites keep moving smoothly.
+- **It gets softer, not slower.** If a device cannot keep up, the sky is drawn with fewer pixels so that the kites keep moving smoothly. The thousand strings have their own layer, redrawn in every second picture. At the size of a small phone, on a laptop with Intel graphics and at full sharpness, that took the first screen from under 10 pictures a second to between 36 and 52.
 - **Small.** All the page's own code is about 65 KB compressed.
 
 ## Privacy and safety
@@ -481,7 +481,7 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 | Command | What it does | Cost |
 | --- | --- | --- |
 | `npm start` | Runs the app | |
-| `npm test` | Runs the 62 tests, with no key and no network | free |
+| `npm test` | Runs the 64 tests, with no key and no network | free |
 | `npm run prove` | Puts every Sarvam product through the app's own endpoints and writes down what happened. Add a name, as in `-- "Voice Agents"`, to check only that one | about ₹8 for all |
 | `npm run record` | Records the sample's callers with Bulbul, once, in English and Hindi. Add `-- all` for every language | about ₹20, or ₹107 for all eleven |
 | `npm run judge` | Scores Prism on 76 answers that were labelled in advance | about ₹1 |
@@ -499,7 +499,7 @@ The short version. [docs/SETUP.md](docs/SETUP.md) has every step, with what to d
 npm test
 ```
 
-62 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
+64 tests run in under two seconds, with no key and no network. GitHub runs them again on every push, on Node 22 and 24.
 
 | File | What it makes sure of |
 | --- | --- |

@@ -10,6 +10,7 @@ import { LANGS } from '../public/js/i18n.js';
 import { resample, toWav } from '../public/js/mic.js';
 import { daysFromStory } from '../public/js/offline.js';
 import { fly } from '../public/js/sim.js';
+import { sound } from '../public/js/sound.js';
 
 const read = (path) => readFileSync(new URL(`../public/${path}`, import.meta.url), 'utf8');
 const packs = Object.fromEntries(LANGS.map((l) => [l.file, JSON.parse(read(`lang/${l.file}.json`))]));
@@ -177,4 +178,26 @@ test('what the app says about an average person is what the simulation does', ()
   const left = fly(averageDays(), { n: 20_000 }).left / 20;
   for (const pack of Object.values(packs)) assert.match(pack.ui.howBody[1], /\b270/);
   assert.ok(Math.abs(left - 270) < 8, `${left} of 1,000`);
+});
+
+test('every script is asked for at once, so weak internet waits for one round trip and not five', () => {
+  const page = read('index.html');
+  const asked = [...page.matchAll(/(?:modulepreload" href|script type="module" src)="\/js\/([^"]+)"/g)].map((m) => m[1]);
+  const files = readdirSync(new URL('../public/js/', import.meta.url), { recursive: true })
+    .filter((f) => f.endsWith('.js'))
+    .map((f) => f.replaceAll('\\', '/'));
+  assert.deepEqual(asked.sort(), files.sort());
+});
+
+test('a browser with no sound can still use every sound call', () => {
+  assert.equal(globalThis.AudioContext, undefined);
+  sound.wake();
+  sound.drone(true, 1);
+  sound.snip(4);
+  sound.dhol();
+  sound.lose();
+  sound.ring()();
+  sound.mute(true);
+  sound.quiet();
+  assert.equal(sound.murmur('hello'), 0);
 });
